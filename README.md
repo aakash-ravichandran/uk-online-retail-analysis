@@ -1,6 +1,7 @@
 # UK Online Retail – Sales & Customer Analysis (SQL + Dashboard)
 
 **Author:** Aakash Ravichandran · [LinkedIn](https://www.linkedin.com/in/aakash-ravichandran-859a92422)
+
 **Tools:** SQL (SQLite), Python (pandas) for loading/cleaning, Tableau Public for the dashboard
 
 ## Business problem
