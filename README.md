@@ -1,5 +1,7 @@
 # UK Online Retail – Sales & Customer Analysis (SQL + Dashboard)
 
+**Live dashboard:** [Tableau Public](https://public.tableau.com/app/profile/aakash.ravichandran/viz/UKOnlineRetailSalesCustomerDashboard/UKOnlineRetailDashboard)
+
 **Author:** Aakash Ravichandran · [LinkedIn](https://www.linkedin.com/in/aakash-ravichandran-859a92422)
 
 **Tools:** SQL (SQLite), Python (pandas) for loading/cleaning, Tableau Public for the dashboard
@@ -60,7 +62,9 @@ All queries are in [sql/analysis.sql](sql/analysis.sql); results are saved as CS
 6. **Time campaigns and staffing** around the Mon–Thu, late-morning to mid-afternoon peak.
 
 ## Dashboard
-Interactive dashboard on Tableau Public: *link to be added*
+**[View the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/aakash.ravichandran/viz/UKOnlineRetailSalesCustomerDashboard/UKOnlineRetailDashboard)**
+
+KPIs, monthly revenue trend, top 10 products, top 10 countries and revenue by RFM customer segment. Built from chart-ready extracts ([scripts/03_dashboard_data.py](scripts/03_dashboard_data.py), [scripts/05_build_extracts.py](scripts/05_build_extracts.py)); workbook in [tableau/](tableau/).
 
 ## How to run
 ```bash
