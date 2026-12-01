@@ -34,6 +34,15 @@ def main() -> None:
         dash.to_csv(OUT / "dashboard_sales.csv", index=False)
         print(f"\nDashboard extract: {len(dash):,} rows -> outputs/dashboard_sales.csv")
 
+        # Customer extract: one row per customer with RFM scores and segment
+        rfm_sql = text.split("-- name: q08_rfm_segments")[1].split("\n-- Q")[0]
+        rfm_customers = rfm_sql.split("\nSELECT\n    segment,")[0] + (
+            "SELECT customer_id, recency_days, frequency, ROUND(monetary, 2) AS monetary,"
+            " r_score, f_score, m_score, segment FROM segmented")
+        cust = pd.read_sql_query(rfm_customers, con)
+        cust.to_csv(OUT / "dashboard_customers.csv", index=False)
+        print(f"Customer extract: {len(cust):,} rows -> outputs/dashboard_customers.csv")
+
 
 if __name__ == "__main__":
     main()
