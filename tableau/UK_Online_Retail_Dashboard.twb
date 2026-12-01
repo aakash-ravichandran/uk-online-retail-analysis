@@ -1,0 +1,527 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version='18.1' source-build='2026.3.0 (20263.26.1120.1648)' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences />
+  <datasources>
+    <datasource caption='kpis' inline='true' name='federated.kpis0001' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='dashboard' name='textscan.kpis0001'>
+            <connection class='textscan' directory='/Users/aakash/Projects/uk-online-retail-analysis/outputs/dashboard' filename='kpis.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.kpis0001' name='kpis.csv' table='[kpis#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+              <column datatype='real' name='revenue' ordinal='0' />
+              <column datatype='integer' name='orders' ordinal='1' />
+              <column datatype='integer' name='customers' ordinal='2' />
+              <column datatype='real' name='avg_order_value' ordinal='3' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>revenue</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[revenue]</local-name>
+            <parent-name>[kpis.csv]</parent-name>
+            <remote-alias>revenue</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>orders</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[orders]</local-name>
+            <parent-name>[kpis.csv]</parent-name>
+            <remote-alias>orders</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>customers</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[customers]</local-name>
+            <parent-name>[kpis.csv]</parent-name>
+            <remote-alias>customers</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_order_value</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_order_value]</local-name>
+            <parent-name>[kpis.csv]</parent-name>
+            <remote-alias>avg_order_value</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption='Revenue' datatype='real' name='[revenue]' role='measure' type='quantitative' />
+      <column caption='Orders' datatype='integer' name='[orders]' role='measure' type='quantitative' />
+      <column caption='Customers' datatype='integer' name='[customers]' role='measure' type='quantitative' />
+      <column caption='Avg Order Value' datatype='real' name='[avg_order_value]' role='measure' type='quantitative' />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_GB' class='hyper' dbname='/Users/aakash/Projects/uk-online-retail-analysis/tableau/extracts/kpis.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='12/01/2026 02:10:00 AM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption='monthly' inline='true' name='federated.monthly0001' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='dashboard' name='textscan.monthly0001'>
+            <connection class='textscan' directory='/Users/aakash/Projects/uk-online-retail-analysis/outputs/dashboard' filename='monthly.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.monthly0001' name='monthly.csv' table='[monthly#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+              <column datatype='date' name='month' ordinal='0' />
+              <column datatype='real' name='revenue' ordinal='1' />
+              <column datatype='integer' name='orders' ordinal='2' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>month</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[month]</local-name>
+            <parent-name>[monthly.csv]</parent-name>
+            <remote-alias>month</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>revenue</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[revenue]</local-name>
+            <parent-name>[monthly.csv]</parent-name>
+            <remote-alias>revenue</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>orders</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[orders]</local-name>
+            <parent-name>[monthly.csv]</parent-name>
+            <remote-alias>orders</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption='Month' datatype='date' name='[month]' role='dimension' type='ordinal' />
+      <column caption='Revenue' datatype='real' name='[revenue]' role='measure' type='quantitative' />
+      <column caption='Orders' datatype='integer' name='[orders]' role='measure' type='quantitative' />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_GB' class='hyper' dbname='/Users/aakash/Projects/uk-online-retail-analysis/tableau/extracts/monthly.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='12/01/2026 02:10:00 AM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption='products' inline='true' name='federated.products0001' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='dashboard' name='textscan.products0001'>
+            <connection class='textscan' directory='/Users/aakash/Projects/uk-online-retail-analysis/outputs/dashboard' filename='products.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.products0001' name='products.csv' table='[products#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+              <column datatype='string' name='product' ordinal='0' />
+              <column datatype='real' name='revenue' ordinal='1' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>product</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[product]</local-name>
+            <parent-name>[products.csv]</parent-name>
+            <remote-alias>product</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>revenue</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[revenue]</local-name>
+            <parent-name>[products.csv]</parent-name>
+            <remote-alias>revenue</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption='Product' datatype='string' name='[product]' role='dimension' type='nominal' />
+      <column caption='Revenue' datatype='real' name='[revenue]' role='measure' type='quantitative' />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_GB' class='hyper' dbname='/Users/aakash/Projects/uk-online-retail-analysis/tableau/extracts/products.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='12/01/2026 02:10:00 AM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption='countries' inline='true' name='federated.countries0001' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='dashboard' name='textscan.countries0001'>
+            <connection class='textscan' directory='/Users/aakash/Projects/uk-online-retail-analysis/outputs/dashboard' filename='countries.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.countries0001' name='countries.csv' table='[countries#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+              <column datatype='string' name='country' ordinal='0' />
+              <column datatype='real' name='revenue' ordinal='1' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>country</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[country]</local-name>
+            <parent-name>[countries.csv]</parent-name>
+            <remote-alias>country</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>revenue</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[revenue]</local-name>
+            <parent-name>[countries.csv]</parent-name>
+            <remote-alias>revenue</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption='Country' datatype='string' name='[country]' role='dimension' type='nominal' />
+      <column caption='Revenue' datatype='real' name='[revenue]' role='measure' type='quantitative' />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_GB' class='hyper' dbname='/Users/aakash/Projects/uk-online-retail-analysis/tableau/extracts/countries.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='12/01/2026 02:10:00 AM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption='segments' inline='true' name='federated.segments0001' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='dashboard' name='textscan.segments0001'>
+            <connection class='textscan' directory='/Users/aakash/Projects/uk-online-retail-analysis/outputs/dashboard' filename='segments.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.segments0001' name='segments.csv' table='[segments#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+              <column datatype='string' name='segment' ordinal='0' />
+              <column datatype='integer' name='customers' ordinal='1' />
+              <column datatype='real' name='revenue' ordinal='2' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>segment</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[segment]</local-name>
+            <parent-name>[segments.csv]</parent-name>
+            <remote-alias>segment</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>customers</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[customers]</local-name>
+            <parent-name>[segments.csv]</parent-name>
+            <remote-alias>customers</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>revenue</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[revenue]</local-name>
+            <parent-name>[segments.csv]</parent-name>
+            <remote-alias>revenue</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption='Segment' datatype='string' name='[segment]' role='dimension' type='nominal' />
+      <column caption='Customers' datatype='integer' name='[customers]' role='measure' type='quantitative' />
+      <column caption='Revenue' datatype='real' name='[revenue]' role='measure' type='quantitative' />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_GB' class='hyper' dbname='/Users/aakash/Projects/uk-online-retail-analysis/tableau/extracts/segments.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='12/01/2026 02:10:00 AM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+        </connection>
+      </extract>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Monthly Revenue (Dec 2009 - Nov 2011)'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='13'>Monthly Revenue (Dec 2009 - Nov 2011)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='monthly' name='federated.monthly0001' /></datasources>
+          <datasource-dependencies datasource='federated.monthly0001'>
+            <column datatype='date' name='[month]' role='dimension' type='ordinal' />
+            <column-instance column='[month]' derivation='Month-Trunc' name='[tmn:month:qk]' pivot='key' type='quantitative' />
+            <column datatype='real' name='[revenue]' role='measure' type='quantitative' />
+            <column-instance column='[revenue]' derivation='Sum' name='[sum:revenue:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='cell'><format attr='text-format' field='[federated.monthly0001].[sum:revenue:qk]' value='C&quot;£&quot;#,##0' /></style-rule><style-rule element='axis'><format attr='text-format' field='[federated.monthly0001].[sum:revenue:qk]' value='C&quot;£&quot;#,##0,K' /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            
+          </pane>
+        </panes>
+        <rows>[federated.monthly0001].[sum:revenue:qk]</rows>
+        <cols>[federated.monthly0001].[tmn:month:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Top 10 Products by Revenue'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='13'>Top 10 Products by Revenue</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='products' name='federated.products0001' /></datasources>
+          <datasource-dependencies datasource='federated.products0001'>
+            <column datatype='string' name='[product]' role='dimension' type='nominal' />
+            <column-instance column='[product]' derivation='None' name='[none:product:nk]' pivot='key' type='nominal' />
+            <column datatype='real' name='[revenue]' role='measure' type='quantitative' />
+            <column-instance column='[revenue]' derivation='Sum' name='[sum:revenue:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <sort class='computed' column='[federated.products0001].[none:product:nk]' direction='DESC' using='[federated.products0001].[sum:revenue:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='cell'><format attr='text-format' field='[federated.products0001].[sum:revenue:qk]' value='C&quot;£&quot;#,##0' /></style-rule><style-rule element='axis'><format attr='text-format' field='[federated.products0001].[sum:revenue:qk]' value='C&quot;£&quot;#,##0,K' /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            
+          </pane>
+        </panes>
+        <rows>[federated.products0001].[none:product:nk]</rows>
+        <cols>[federated.products0001].[sum:revenue:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Top 10 Countries by Revenue'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='13'>Top 10 Countries by Revenue</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='countries' name='federated.countries0001' /></datasources>
+          <datasource-dependencies datasource='federated.countries0001'>
+            <column datatype='string' name='[country]' role='dimension' type='nominal' />
+            <column-instance column='[country]' derivation='None' name='[none:country:nk]' pivot='key' type='nominal' />
+            <column datatype='real' name='[revenue]' role='measure' type='quantitative' />
+            <column-instance column='[revenue]' derivation='Sum' name='[sum:revenue:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <sort class='computed' column='[federated.countries0001].[none:country:nk]' direction='DESC' using='[federated.countries0001].[sum:revenue:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='cell'><format attr='text-format' field='[federated.countries0001].[sum:revenue:qk]' value='C&quot;£&quot;#,##0' /></style-rule><style-rule element='axis'><format attr='text-format' field='[federated.countries0001].[sum:revenue:qk]' value='C&quot;£&quot;#,##0,K' /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            
+          </pane>
+        </panes>
+        <rows>[federated.countries0001].[none:country:nk]</rows>
+        <cols>[federated.countries0001].[sum:revenue:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Revenue by Customer Segment (RFM)'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='13'>Revenue by Customer Segment (RFM)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='segments' name='federated.segments0001' /></datasources>
+          <datasource-dependencies datasource='federated.segments0001'>
+            <column datatype='string' name='[segment]' role='dimension' type='nominal' />
+            <column-instance column='[segment]' derivation='None' name='[none:segment:nk]' pivot='key' type='nominal' />
+            <column datatype='real' name='[revenue]' role='measure' type='quantitative' />
+            <column-instance column='[revenue]' derivation='Sum' name='[sum:revenue:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <sort class='computed' column='[federated.segments0001].[none:segment:nk]' direction='DESC' using='[federated.segments0001].[sum:revenue:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='cell'><format attr='text-format' field='[federated.segments0001].[sum:revenue:qk]' value='C&quot;£&quot;#,##0' /></style-rule><style-rule element='axis'><format attr='text-format' field='[federated.segments0001].[sum:revenue:qk]' value='C&quot;£&quot;#,##0,K' /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            
+          </pane>
+        </panes>
+        <rows>[federated.segments0001].[none:segment:nk]</rows>
+        <cols>[federated.segments0001].[sum:revenue:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Total Revenue'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='13'>Total Revenue</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='kpis' name='federated.kpis0001' /></datasources>
+          <datasource-dependencies datasource='federated.kpis0001'>
+            <column datatype='real' name='[revenue]' role='measure' type='quantitative' />
+            <column-instance column='[revenue]' derivation='Sum' name='[sum:revenue:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='cell'><format attr='text-format' field='[federated.kpis0001].[sum:revenue:qk]' value='C&quot;£&quot;#,##0' /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Text' />
+            <encodings><text column='[federated.kpis0001].[sum:revenue:qk]' /></encodings><customized-label><formatted-text><run bold='true' fontsize='22'>&lt;[federated.kpis0001].[sum:revenue:qk]&gt;</run></formatted-text></customized-label>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name='Orders'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='13'>Orders</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='kpis' name='federated.kpis0001' /></datasources>
+          <datasource-dependencies datasource='federated.kpis0001'>
+            <column datatype='integer' name='[orders]' role='measure' type='quantitative' />
+            <column-instance column='[orders]' derivation='Sum' name='[sum:orders:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='cell'><format attr='text-format' field='[federated.kpis0001].[sum:orders:qk]' value='n#,##0' /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Text' />
+            <encodings><text column='[federated.kpis0001].[sum:orders:qk]' /></encodings><customized-label><formatted-text><run bold='true' fontsize='22'>&lt;[federated.kpis0001].[sum:orders:qk]&gt;</run></formatted-text></customized-label>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name='Customers'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='13'>Customers</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='kpis' name='federated.kpis0001' /></datasources>
+          <datasource-dependencies datasource='federated.kpis0001'>
+            <column datatype='integer' name='[customers]' role='measure' type='quantitative' />
+            <column-instance column='[customers]' derivation='Sum' name='[sum:customers:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='cell'><format attr='text-format' field='[federated.kpis0001].[sum:customers:qk]' value='n#,##0' /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Text' />
+            <encodings><text column='[federated.kpis0001].[sum:customers:qk]' /></encodings><customized-label><formatted-text><run bold='true' fontsize='22'>&lt;[federated.kpis0001].[sum:customers:qk]&gt;</run></formatted-text></customized-label>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name='Average Order Value'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='13'>Average Order Value</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='kpis' name='federated.kpis0001' /></datasources>
+          <datasource-dependencies datasource='federated.kpis0001'>
+            <column datatype='real' name='[avg_order_value]' role='measure' type='quantitative' />
+            <column-instance column='[avg_order_value]' derivation='Sum' name='[sum:avg_order_value:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='cell'><format attr='text-format' field='[federated.kpis0001].[sum:avg_order_value:qk]' value='C&quot;£&quot;#,##0.00' /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Text' />
+            <encodings><text column='[federated.kpis0001].[sum:avg_order_value:qk]' /></encodings><customized-label><formatted-text><run bold='true' fontsize='22'>&lt;[federated.kpis0001].[sum:avg_order_value:qk]&gt;</run></formatted-text></customized-label>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='UK Online Retail Dashboard'>
+      <style />
+      <size maxheight='900' maxwidth='1400' minheight='900' minwidth='1400' />
+      <zones>
+        <zone h='100000' id='9' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='5000' id='10' type-v2='text' w='100000' x='0' y='0'><formatted-text><run bold='true' fontsize='20'>UK Online Retail - Sales &amp; Customer Dashboard</run></formatted-text></zone>
+          <zone h='3000' id='12' type-v2='text' w='100000' x='0' y='5000'><formatted-text><run fontsize='11'>Dec 2009 - Dec 2011 | 779,425 sales | 5,878 customers | Analysis by Aakash Ravichandran</run></formatted-text></zone>
+          <zone h='10000' id='1' name='Total Revenue' show-title='true' w='25000' x='0' y='8000' />
+          <zone h='10000' id='6' name='Orders' show-title='true' w='25000' x='25000' y='8000' />
+          <zone h='10000' id='7' name='Customers' show-title='true' w='25000' x='50000' y='8000' />
+          <zone h='10000' id='8' name='Average Order Value' show-title='true' w='25000' x='75000' y='8000' />
+          <zone h='27000' id='2' name='Monthly Revenue (Dec 2009 - Nov 2011)' show-title='true' w='100000' x='0' y='18000' />
+          <zone h='46000' id='3' name='Top 10 Products by Revenue' show-title='true' w='34000' x='0' y='45000' />
+          <zone h='46000' id='4' name='Top 10 Countries by Revenue' show-title='true' w='33000' x='34000' y='45000' />
+          <zone h='46000' id='5' name='Revenue by Customer Segment (RFM)' show-title='true' w='33000' x='67000' y='45000' />
+          <zone h='9000' id='11' type-v2='text' w='100000' x='0' y='91000'><formatted-text><run bold='true'>Key insights: </run><run>Top 20% of customers = 77% of revenue | Revenue doubles Sep-Nov (Christmas) | Champions segment = 59% of revenue | 232 lapsed 'At Risk' customers worth GBP 0.5M to win back | UK = 83% of revenue</run></formatted-text></zone>
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+</workbook>
